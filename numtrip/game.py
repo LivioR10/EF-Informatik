@@ -1,11 +1,7 @@
 from random import randint 
 player_input = True
 prüfung = True
-kein_Alpha = 0
-kein_Zahl = 0
-zu_gross = 0
-zu_lang = 0
-zu_klein = 0
+fehlercode=[0, 0, 0, 0, 0, 0]
 
 Buchstaben = [
     "A", "B", "C", "D", "E"
@@ -29,7 +25,7 @@ def spielfeldgeneration():
     for j in range(5):
         spielfeldliste.append([])
         for i in range(5):
-            hoch = randint(1, 3)
+            hoch = randint(1, 6)
             spielfeldliste[-1].append(2**hoch)
 
 def Exit(Koordinate):
@@ -45,26 +41,23 @@ def zahlen_unten():
 
 def querlinie():
     for k in range (31):
-        print("━", end="")
+        print("━", end="")    
 
 def fehlermeldungen():
-    global kein_Alpha, kein_Zahl, zu_gross, zu_lang, zu_klein
     rot = farben[16]
-    if kein_Zahl == 1:
+    if fehlercode[0] == 1:
         print(rot + "Der zweite Teil ist keine Zahl" + reset)
-    if kein_Alpha == 1:
+    if fehlercode[1] == 1:
         print(rot + "Der erste Teil ist kein Buchstabe" + reset)
-    if zu_gross == 1:
+    if fehlercode[2] == 1:
         print(rot + "Sorry dieser Punkt befindet sich nicht im Spielfeld" + reset)
-    if zu_lang == 1:
+    if fehlercode[3] == 1:
         print(rot + "Eine zu lange Koordinate. Bitte nur zwei Zeichen verwenden" + reset)
-    if zu_klein == 1:
+    if fehlercode[4] == 1:
         print(rot + "Die Koordinate muss mindestens zwei Zeichen haben" + reset)
-    kein_Alpha = 0
-    kein_Zahl = 0
-    zu_gross = 0
-    zu_lang = 0
-    zu_klein = 0
+    if fehlercode[5] == 1:
+        print(rot+ "Enter? Ernsthaft? DAU bitte überleg besser" + reset)
+    
 
 def spielfeld_zeichnen():
     for i in range(5):
@@ -93,13 +86,12 @@ def erneute_frage():
             return False
         elif Erneute_frage == "nein":
             raise ValueError("Zu lange Eingabe")
-            return False
         else:
+            print("Bitte gib eine neue Antowrt ein")
             return True
-            print("Bitte gibt eine neue Antowrt ein")
+            
 
 def auswerten(Koordinate):
-    global kein_Alpha, kein_Zahl, zu_gross, zu_lang, zu_klein
     while prüfung:
         try:
             unbearbeitet_y = int(Koordinate[1])
@@ -116,16 +108,18 @@ def auswerten(Koordinate):
         except:
             if len(Koordinate) > 0:
                 if not Koordinate[0].isalpha():
-                    kein_Alpha = 1
+                    fehlercode[0] = 1
                 if len(Koordinate) <= 1:
-                    zu_klein = 1
+                    fehlercode[4] = 1
                 if not len(Koordinate) == 1:
                     if not Koordinate[1].isnumeric():
-                        kein_Zahl = 1
+                        fehlercode[1] = 1
                     if Koordinate[1] > "5":
-                        zu_gross = 1
+                        fehlercode[2] = 1
                 if len(Koordinate) > 2:
-                    zu_lang = 1
+                    fehlercode[3]
+            if len(Koordinate) <= 0:
+                fehlercode[5] = 1
             return False
 
 
@@ -145,4 +139,5 @@ def play():
         spielfeld_zeichnen()
         print()
         fehlermeldungen()
+        fehlercode[:] = [0, 0, 0, 0, 0, 0]
 play()

@@ -14,5 +14,4 @@ def höhe(breite, anzahl):
     for i in range(anzahl-2):
         lücke(breite)
     durchgehend(breite)
-höhe(20, 6)
-
+höhe(1, 1)
